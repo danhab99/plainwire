@@ -1,0 +1,12 @@
+[package]
+name = "plainwire-sftp"
+version = "0.0.0"
+description = "Blocking SFTP over your system's ssh, with no async runtime"
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+plainwire-sftp-proto.workspace = true
