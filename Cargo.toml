@@ -1,0 +1,19 @@
+# plainwire: storage without an async runtime.
+#
+# Every crate here is published on its own, with its own version. They
+# share one workspace so changes that span them land together, and one
+# Cargo.lock so they're always tested against the same dependencies.
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+edition = "2021"
+license = "MIT OR Apache-2.0"
+authors = ["Dan Habot"]
+rust-version = "1.80"
+
+[workspace.dependencies]
+# Built without default features: those turn on reqwest's TLS stack and
+# opendal's tokio task executor. plainwire supplies blocking pieces instead.
+opendal = { version = "0.52.0", default-features = false }

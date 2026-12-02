@@ -1,0 +1,15 @@
+[package]
+name = "plainwire_opendal"
+version = "0.0.0"
+description = "Blocking backends for Apache OpenDAL that need no async runtime"
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+publish = false   # not until it has a real backend
+
+[dependencies]
+opendal.workspace = true
+
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }
