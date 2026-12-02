@@ -11,9 +11,23 @@ members = ["crates/*"]
 edition = "2021"
 license = "MIT OR Apache-2.0"
 authors = ["Dan Habot"]
-rust-version = "1.80"
+rust-version = "1.85"
 
 [workspace.dependencies]
-# Built without default features: those turn on reqwest's TLS stack and
-# opendal's tokio task executor. plainwire supplies blocking pieces instead.
-opendal = { version = "0.52.0", default-features = false }
+plainwire-sftp-proto = { path = "crates/plainwire-sftp-proto", version = "0.0.0" }
+plainwire-sftp = { path = "crates/plainwire-sftp", version = "0.0.0" }
+# OpenDAL through a fork that removes its remaining ties to tokio
+# (github.com/danhab99/opendal, branch plainwire/no-runtime-0.59), built
+# without default features: those turn on tokio's task executor.
+opendal-core = { git = "https://github.com/danhab99/opendal", rev = "642e69d4a0b726a2a3f95ea9fc1f18c199dff4ff", default-features = false }
+reqsign-core = { version = "3", default-features = false }
+# A blocking HTTP client: rustls with ring and bundled roots, no gzip
+# (object storage wants the bytes as stored).
+ureq = { version = "3.5", default-features = false, features = ["rustls"] }
+# A blocking FTP client; FTPS through rustls with ring.
+suppaftp = { version = "13.1", default-features = false, features = ["rustls-ring"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+webpki-roots = "1"
+futures = { version = "0.3", default-features = false, features = ["std"] }
+http = "1"
+serde = { version = "1", features = ["derive"] }

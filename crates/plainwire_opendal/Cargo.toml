@@ -1,15 +1,35 @@
 [package]
 name = "plainwire_opendal"
 version = "0.0.0"
-description = "Blocking backends for Apache OpenDAL that need no async runtime"
+description = "OpenDAL backends and an HTTP transport that need no async runtime"
 edition.workspace = true
 license.workspace = true
 authors.workspace = true
 rust-version.workspace = true
-publish = false   # not until it has a real backend
+publish = false
+
+[features]
+default = ["http", "reqsign", "ftp", "sftp"]
+# A blocking HTTP transport for OpenDAL's HTTP services.
+http = ["dep:ureq", "dep:http"]
+# A blocking file reader for reqsign (credential files).
+reqsign = ["dep:reqsign-core", "opendal-core/reqsign"]
+# FTP and FTPS places.
+ftp = ["dep:suppaftp", "dep:rustls", "dep:webpki-roots"]
+# SFTP places, through the system's ssh.
+sftp = ["dep:plainwire-sftp"]
 
 [dependencies]
-opendal.workspace = true
+opendal-core.workspace = true
+futures.workspace = true
+serde.workspace = true
+http = { workspace = true, optional = true }
+ureq = { workspace = true, optional = true }
+reqsign-core = { workspace = true, optional = true }
+suppaftp = { workspace = true, optional = true }
+rustls = { workspace = true, optional = true }
+webpki-roots = { workspace = true, optional = true }
+plainwire-sftp = { workspace = true, optional = true }
 
 [dev-dependencies]
-serde = { version = "1", features = ["derive"] }
+opendal-service-s3 = { git = "https://github.com/danhab99/opendal", rev = "642e69d4a0b726a2a3f95ea9fc1f18c199dff4ff", default-features = false }
