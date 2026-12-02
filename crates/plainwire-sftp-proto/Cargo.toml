@@ -1,0 +1,11 @@
+[package]
+name = "plainwire-sftp-proto"
+version = "0.0.0"
+description = "The SFTP protocol (version 3) with no I/O: encode requests, decode replies"
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
