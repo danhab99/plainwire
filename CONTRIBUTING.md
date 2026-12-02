@@ -32,11 +32,12 @@ is the one step that asks crates.io, done deliberately:
 (OpenSSH's sftp-server, vsftpd, an S3 server) inside the Nix sandbox, not
 mocks.
 
-## Known gap
+## Real servers
 
-OpenDAL 0.52 requires reqwest, which brings hyper, mio and tokio's
-runtime features, so the `noRuntime` check fails until OpenDAL is built
-without them. The fix is a small patch to OpenDAL making reqwest optional.
+The integration tests run against rclone (serving S3 and FTP) and
+OpenSSH's sftp-server, which the Nix check provides through
+`PLAINWIRE_RCLONE` and `PLAINWIRE_SFTP_SERVER`. Without them, those tests
+are skipped.
 
 ## Releases
 
